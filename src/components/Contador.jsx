@@ -1,38 +1,43 @@
 import { useState } from "react"
+import './Contador.css'
 
 export const Contador = ({ valor = 5 }) => {
 
- const [contador, setContador] = useState(valor)
+    const [contador, setContador] = useState(valor)
 
     const handleClickIncrementar = () => {
-      
 
         return setContador(contador + 1)
     }
 
+
     const handleClickDecrementar = () => {
 
-        // valor = valor - 1
-        console.log('Decrementa')
+        return setContador(contador - 1)
     }
+
 
     const handleClickResetear = () => {
 
-        // valor = valor + 5
-        console.log('Resetearrr')
+        return setContador(valor)
     }
-
-    console.log(contador)
 
     return (
         <>
             <h1>Contador</h1>
+
             <h2>El valor es: {contador}</h2>
-            <button onClick={handleClickIncrementar}>Incrementar</button>
 
-            <button onClick={handleClickDecrementar}>Decrementar</button>
+            <div className="contenedor-botones">
 
-            <button onClick={handleClickResetear}>Resetear</button>
+                <button className="contador-boton incrementar" onClick={handleClickIncrementar}>Incrementar</button>
+
+                <button className="contador-boton decrementar" onClick={handleClickDecrementar}>Decrementar</button>
+
+                <button className="contador-boton resetear" onClick={handleClickResetear}>Resetear</button>
+            
+            </div>
+
         </>
     )
 }
