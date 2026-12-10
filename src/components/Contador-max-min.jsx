@@ -8,57 +8,42 @@ export const ContadorMaxMin = ({ valor = 10, limiteMaximo = 100, limiteMinimo = 
 
     const handleClickIncrementar = () => {
 
-        setContador((contador) => {
+        if (contador + intervalo <= limiteMaximo) setContador(contador + intervalo)
 
-            if (contador + intervalo <= limiteMaximo) {
+        // setContador((contador) => {
+
+        //     if (contador + intervalo <= limiteMaximo) {
             
-                return contador + intervalo
+        //         return contador + intervalo
             
-            } else {
+        //     } else {
             
-                console.log(`El limite maximo es de ${limiteMaximo}`)
-                return limiteMaximo
+        //         console.log(`El limite maximo es de ${limiteMaximo}`)
+        //         return limiteMaximo
             
-            }
-        })
+        //     }
+        // })
 
     }
 
 
-    //setContador((contador) => {return contador + 10})
-
-
-    //     setContador((contador) => {
-
-    //         const limite = 70
-
-    //         if (contador + 10 <= limite) {
-
-    //             return contador + 10
-    //         } else {
-
-    //             alert(`Has superado el limite maximo de ${limite}`)
-    //             return valor
-    //         }
-
-    //     })
-    // }
-
-
     const handleClickDecrementar = () => {
 
-        setContador((contador) => {
+         if (contador - intervalo >= limiteMaximo) setContador(contador - intervalo)
 
-            if(contador - intervalo >= limiteMinimo) {
 
-                return contador - intervalo
+        // setContador((contador) => {
 
-            } else {
+        //     if(contador - intervalo >= limiteMinimo) {
 
-                console.log(`El limite minimo es de ${limiteMinimo}`)
-                return limiteMinimo
-            }
-        })
+        //         return contador - intervalo
+
+        //     } else {
+
+        //         console.log(`El limite minimo es de ${limiteMinimo}`)
+        //         return limiteMinimo
+        //     }
+        // })
     }
 
 
